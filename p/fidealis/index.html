@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr"><head><link rel="icon" sizes="32x32" href="https://organic-pareto.com/wp-content/uploads/2025/11/cropped-visuel-organic-vertical-ok-scaled-1-32x32.webp"><link rel="icon" sizes="192x192" href="https://organic-pareto.com/wp-content/uploads/2025/11/cropped-visuel-organic-vertical-ok-scaled-1-192x192.webp"><link rel="apple-touch-icon" href="https://organic-pareto.com/wp-content/uploads/2025/11/cropped-visuel-organic-vertical-ok-scaled-1-180x180.webp"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><title>Votre dossier · Organic Pareto™</title>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#001229;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e8edf2}
 .box{width:min(380px,90vw);padding:34px;border-radius:16px;background:#0a2142;box-shadow:0 10px 40px rgba(0,0,0,.35)}
@@ -19,7 +19,7 @@ async function ouvrir(code,garder){
  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(S),iterations:N,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
  const txt=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u(I)},key,u(D)));
  if(garder){try{localStorage.setItem(K,code)}catch(_){}}
- document.open();document.write(txt);document.close();}
+ document.open();document.write(txt);document.close();try{[["icon","32x32","32x32"],["icon","192x192","192x192"],["apple-touch-icon","","180x180"]].forEach(function(a){var l=document.createElement("link");l.rel=a[0];if(a[1])l.sizes=a[1];l.href="https://organic-pareto.com/wp-content/uploads/2025/11/cropped-visuel-organic-vertical-ok-scaled-1-"+a[2]+".webp";document.head.appendChild(l);});}catch(_){}}
 document.getElementById("f").addEventListener("submit",async ev=>{ev.preventDefault();
  try{await ouvrir(document.getElementById("c").value.trim().toUpperCase(),true)}catch(_){document.getElementById("e").textContent="Code incorrect."}});
 (async()=>{let c=null;try{c=localStorage.getItem(K)}catch(_){}
